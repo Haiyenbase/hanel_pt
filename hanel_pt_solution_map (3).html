@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản đồ Công nghệ — Hanel PT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ── THEME VARIABLES ── */
+:root {
+  --bg:       #01020d;
+  --bg2:      #030618;
+  --ink:      #e8eeff;
+  --ink-2:    #93a8d4;
+  --ink-3:    #4f6494;
+  --ink-4:    #2b3a5c;
+  --line:     #0e1a36;
+  --line-2:   #162040;
+  --accent:   #3d82f7;
+  --accent-2: #6aaeff;
+  --accent-3: #a8cfff;
+  --cyan:     #00d4ff;
+  --cyan-2:   #80eaff;
+  --gold:     #f5c842;
+  --card-bg:  rgba(10,16,40,0.92);
+  --nav-bg:   rgba(1,2,13,0.96);
+  --nav-border: #0e1a36;
+  --grid-line: rgba(61,130,247,0.04);
+  --stair-base: #060d20;
+  --font: 'Be Vietnam Pro', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+html.light {
+  --bg:       #f0f4ff;
+  --bg2:      #e4ecff;
+  --ink:      #0a1230;
+  --ink-2:    #2a4080;
+  --ink-3:    #5a78c0;
+  --ink-4:    #9ab0e0;
+  --line:     #c8d8ff;
+  --line-2:   #b0c4f8;
+  --accent:   #2060e0;
+  --accent-2: #3070d0;
+  --accent-3: #1848b0;
+  --cyan:     #0090c0;
+  --cyan-2:   #40b8e0;
+  --gold:     #c09000;
+  --card-bg:  rgba(255,255,255,0.95);
+  --nav-bg:   rgba(240,244,255,0.97);
+  --nav-border: #c8d8ff;
+  --grid-line: rgba(30,80,200,0.06);
+  --stair-base: #e0e8ff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); font-family: var(--font); min-height: 100vh; transition: background .3s, color .3s; }
+
+/* ── NAV ── */
+.nav {
+  display: flex; align-items: center; gap: 0;
+  padding: 0 28px; height: 50px;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  position: sticky; top: 0; z-index: 200;
+  backdrop-filter: blur(14px);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink-2); margin-right: 28px;
+}
+.nav-brand .ndot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(61,130,247,.2), 0 0 10px rgba(61,130,247,.5);
+}
+.nav-tabs { display: flex; gap: 2px; flex: 1; }
+.nav-tab {
+  padding: 5px 18px; font-size: 12px; font-weight: 500;
+  color: var(--ink-3); background: transparent;
+  border: none; border-radius: 6px; cursor: pointer;
+  letter-spacing: .04em; transition: all .18s;
+}
+.nav-tab:hover { color: var(--ink-2); background: rgba(61,130,247,.08); }
+.nav-tab.active { color: var(--accent-2); background: rgba(61,130,247,.14); }
+
+/* Toggle button */
+.theme-toggle {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3); cursor: pointer;
+  padding: 6px 14px; border-radius: 6px; border: 1px solid var(--nav-border);
+  background: transparent; transition: all .18s; white-space: nowrap;
+}
+.theme-toggle:hover { color: var(--ink-2); border-color: var(--accent); background: rgba(61,130,247,.08); }
+.theme-toggle svg { flex-shrink: 0; }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.visible { display: block; }
+
+/* ══════════════════════════════════════════
+   PAGE 1 — STAIRCASE OVERVIEW (CASAN style)
+   ══════════════════════════════════════════ */
+.ov-scene {
+  width: 100%; min-height: calc(100vh - 50px);
+  position: relative; overflow: hidden;
+  padding: 44px 72px 0;
+  background:
+    radial-gradient(1200px 700px at 80% 110%, rgba(61,130,247,0.12), transparent 60%),
+    radial-gradient(600px 400px at 10% -5%, rgba(0,212,255,0.05), transparent 55%),
+    linear-gradient(160deg, var(--bg) 0%, var(--bg2) 40%, var(--bg) 100%);
+}
+html.light .ov-scene {
+  background:
+    radial-gradient(1200px 700px at 80% 110%, rgba(61,130,247,0.07), transparent 60%),
+    radial-gradient(600px 400px at 10% -5%, rgba(0,160,220,0.04), transparent 55%),
+    linear-gradient(160deg, #f0f4ff 0%, #e8f0ff 40%, #f0f4ff 100%);
+}
+
+.ov-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.5) 0%, transparent 80%);
+}
+
+/* TOPBAR inside scene */
+.ov-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  position: relative; z-index: 3;
+}
+.ov-title-block { display: flex; flex-direction: column; gap: 5px; }
+.ov-kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.ov-hero {
+  font-size: clamp(36px, 5vw, 72px); font-weight: 900; letter-spacing: -.03em;
+  line-height: .92; margin: 0;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--accent-2) 35%, var(--ink) 60%, var(--accent) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(61,130,247,.35));
+}
+.ov-subtitle {
+  font-size: clamp(13px, 1.4vw, 17px); font-weight: 500;
+  color: var(--ink-2); margin: 6px 0 0; line-height: 1.4;
+}
+.ov-subtitle .em { color: var(--accent-3); font-weight: 600; }
+
+/* STAIRS */
+.stairs-area {
+  position: relative;
+  margin-top: 28px;
+  height: calc(100vh - 260px);
+  min-height: 420px;
+}
+.stairs-svg-layer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4;
+}
+.stairs-svg-layer svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.stairs-grid {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  align-items: end; gap: 12px;
+}
+.step { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+
+/* Riser */
+.riser {
+  position: relative; width: 100%; padding: 18px 16px 16px;
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(61,130,247,.18);
+  border-top: 1px solid rgba(61,130,247,.35);
+  box-shadow: inset 0 1px 0 rgba(100,180,255,.06), 0 0 0 1px rgba(0,0,0,.4);
+  cursor: pointer; transition: filter .15s;
+}
+.riser:hover { filter: brightness(1.1); }
+.riser::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(61,130,247,.3), transparent);
+}
+
+/* Step heights & colors (dark) */
+.step.s0 .riser { height: 28%; background: linear-gradient(170deg, #0a0d18 0%, #060910 100%); border-top-color: rgba(80,80,120,.4); }
+.step.s1 .riser { height: 42%; background: linear-gradient(170deg, #0c1020 0%, #07091a 100%); }
+.step.s2 .riser { height: 57%; background: linear-gradient(170deg, #0c1530 0%, #080e24 100%); }
+.step.s3 .riser { height: 73%; background: linear-gradient(170deg, #0d1c48 0%, #090f30 100%); border-top-color: rgba(61,130,247,.5); }
+.step.s4 .riser {
+  height: 100%;
+  background: linear-gradient(170deg, rgba(0,140,255,.38) 0%, rgba(20,70,190,.28) 35%, rgba(8,22,70,.55) 70%, #060d20 100%);
+  border-top: 2px solid var(--cyan); border-color: rgba(61,130,247,.4);
+  box-shadow: inset 0 1px 0 rgba(0,212,255,.45), 0 -24px 70px -12px rgba(0,140,255,.35), 0 0 50px -16px rgba(0,212,255,.18);
+}
+
+/* Light mode risers */
+html.light .step.s0 .riser { background: linear-gradient(170deg, #dce8ff 0%, #e8f0ff 100%); border-color: #b0c8f0; border-top-color: #90b0e8; box-shadow: none; }
+html.light .step.s1 .riser { background: linear-gradient(170deg, #d4e4ff 0%, #e0ecff 100%); border-color: #a8c0f0; border-top-color: #80a8e8; box-shadow: none; }
+html.light .step.s2 .riser { background: linear-gradient(170deg, #c8dcff 0%, #d8e8ff 100%); border-color: #90b0e8; border-top-color: #6090d8; box-shadow: none; }
+html.light .step.s3 .riser { background: linear-gradient(170deg, #b8ccff 0%, #ccd8ff 100%); border-color: #7098d8; border-top-color: #4070c8; box-shadow: none; }
+html.light .step.s4 .riser {
+  background: linear-gradient(170deg, rgba(30,80,220,.18) 0%, rgba(20,60,180,.10) 50%, rgba(200,220,255,.5) 100%);
+  border-top: 2px solid var(--cyan); border-color: rgba(30,100,200,.4);
+  box-shadow: 0 -12px 40px -8px rgba(20,80,200,.15);
+}
+
+/* Number text */
+.riser .code { display: none; }
+.riser .num-big { display: none; }
+.riser .en {
+  font-family: var(--mono); font-size: clamp(9px, .85vw, 11px); font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px;
+}
+.step.s3 .en { color: var(--accent-2); }
+.step.s4 .en { color: var(--cyan-2); }
+.riser .vi-name { font-size: clamp(13px, 1.35vw, 17px); font-weight: 700; color: var(--ink); margin: 0 0 4px; line-height: 1.2; }
+.step.s3 .vi-name, .step.s4 .vi-name { color: #fff; }
+.riser .tagline { font-size: clamp(10px, 1vw, 13px); font-weight: 600; color: var(--accent-3); margin: 0 0 5px; line-height: 1.3; }
+.step.s3 .tagline { color: var(--accent-2); }
+.step.s4 .tagline { color: var(--cyan-2); }
+.riser .desc { font-size: clamp(10px, .9vw, 12px); color: var(--ink-2); line-height: 1.5; margin: 4px 0 0; }
+.step.s3 .desc, .step.s4 .desc { color: #cce0ff; }
+html.light .step.s3 .desc, html.light .step.s4 .desc { color: var(--ink-2); }
+html.light .step.s3 .vi-name, html.light .step.s4 .vi-name { color: var(--ink); }
+
+.riser .mods-mini { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+.riser .mod-pill {
+  font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 500;
+  border: 1px solid rgba(61,130,247,.2); background: rgba(61,130,247,.07); color: var(--ink-3);
+}
+.step.s3 .mod-pill { border-color: rgba(61,130,247,.35); color: var(--accent-3); background: rgba(61,130,247,.12); }
+.step.s4 .mod-pill { border-color: rgba(0,212,255,.35); color: var(--cyan-2); background: rgba(0,212,255,.09); }
+
+/* Flag badge */
+.riser .flag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--cyan); border: 1px solid rgba(0,212,255,.4); background: rgba(0,212,255,.07);
+  padding: 3px 7px; border-radius: 3px; margin-bottom: 8px; align-self: flex-start;
+}
+.flag::before {
+  content: ''; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 0 2px rgba(0,212,255,.2);
+}
+
+/* Top star on s4 */
+.top-star {
+  position: absolute; top: -58px; right: 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.goal-label {
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  letter-spacing: .24em; text-transform: uppercase;
+  color: #f5c842; text-shadow: 0 0 14px rgba(245,200,66,.7);
+}
+.star-3d-wrap { position: relative; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
+.star-glow-ring {
+  position: absolute; inset: -6px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,200,66,.22) 0%, transparent 70%);
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+@keyframes pulseGlow { 0%,100%{opacity:.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
+.star-3d { width: 28px; height: 28px; filter: drop-shadow(0 0 3px rgba(255,240,100,1)) drop-shadow(0 0 8px rgba(245,200,66,.9)) drop-shadow(0 0 18px rgba(245,140,0,.6)); }
+
+/* Year axis — hidden */
+.year-axis { display: none; }
+
+/* Footer */
+.ov-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0 16px;
+  color: var(--ink-3); font-size: clamp(10px,1vw,13px); font-weight: 500;
+}
+.legend-row { display: flex; gap: 24px; align-items: center; }
+.dot-s { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-4); margin-right: 6px; vertical-align: middle; }
+.dot-s.warm { background: var(--accent); box-shadow: 0 0 0 3px rgba(61,130,247,.2); }
+.dot-s.hottest { background: var(--cyan); box-shadow: 0 0 0 3px rgba(0,212,255,.2); }
+
+/* Comet trail animation */
+.stairs-svg-layer path { transition: none; }
+.anim-done .riser { transform: none !important; opacity: 1 !important; }
+.anim-done .riser > * { transform: none !important; opacity: 1 !important; }
+.riser { transform-origin: bottom center; }
+
+/* ══════════════════════════════════════════
+   PAGE 2 — DETAIL
+   ══════════════════════════════════════════ */
+.dt-wrap { display: flex; min-height: calc(100vh - 50px); }
+
+.dt-left {
+  width: 300px; flex-shrink: 0;
+  border-right: 1px solid var(--nav-border);
+  padding: 20px 0 60px; overflow-y: auto;
+  background: var(--nav-bg);
+}
+
+.dt-layer {
+  cursor: pointer; transition: background .15s;
+  border-left: 3px solid transparent;
+}
+.dt-layer:hover { background: rgba(61,130,247,.05); }
+.dt-layer-inner { display: flex; align-items: center; gap: 0; padding: 12px 14px 12px 16px; }
+.dt-lnum { width: 4px; flex-shrink: 0; border-radius: 2px; align-self: stretch; margin-right: 12px; }
+.dt-layer.l0 .dt-lnum { background: #9090a8; }
+.dt-layer.l1 .dt-lnum { background: #c89040; }
+.dt-layer.l2 .dt-lnum { background: #40b870; }
+.dt-layer.l3 .dt-lnum { background: #4090e0; }
+.dt-layer.l4 .dt-lnum { background: #a088f8; }
+.dt-linfo { flex: 1; min-width: 0; }
+.dt-ltag { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; opacity: .6; margin-bottom: 1px; }
+.dt-lname { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.dt-lsub { font-size: 10px; color: var(--ink-3); line-height: 1.4; margin-top: 1px; }
+.dt-arr { font-size: 14px; color: var(--ink-4); flex-shrink: 0; }
+
+/* layer active states */
+
+.dt-layer.active.l0 { border-left-color: #9090a8; background: rgba(100,100,140,.08); }
+.dt-layer.active.l1 { border-left-color: #c89040; background: rgba(180,120,20,.08); }
+.dt-layer.active.l2 { border-left-color: #40b870; background: rgba(40,160,90,.08); }
+.dt-layer.active.l3 { border-left-color: #4090e0; background: rgba(50,120,220,.08); }
+.dt-layer.active.l4 { border-left-color: #a088f8; background: rgba(150,110,255,.1); }
+
+/* connector */
+.dt-conn {
+  height: 28px; display: flex; align-items: center;
+  padding: 0 14px 0 33px; position: relative; gap: 6px;
+}
+.dt-conn-vline {
+  width: 1px; height: 100%; position: absolute; left: 30px; top: 0;
+}
+.dt-conn-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  position: absolute; left: 28px;
+  animation: dotrise var(--dur,1.4s) linear infinite;
+  animation-delay: var(--dl,0s);
+}
+@keyframes dotrise {
+  0%   { opacity:0; bottom:0; }
+  25%  { opacity:.9; }
+  75%  { opacity:.9; }
+  100% { opacity:0; bottom:100%; }
+}
+.dt-conn-label {
+  margin-left: 16px; font-family: var(--mono); font-size: 9px;
+  letter-spacing: .1em; color: var(--ink-4); white-space: nowrap;
+}
+
+/* right panel */
+.dt-right { flex: 1; padding: 28px 28px 60px; overflow-y: auto; background: var(--bg); }
+.dt-empty {
+  height: 200px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 10px; opacity: .3; pointer-events: none;
+}
+.dt-empty-icon { font-size: 32px; color: var(--ink-3); }
+.dt-empty-txt { font-size: 12px; font-family: var(--mono); letter-spacing: .08em; color: var(--ink-3); }
+
+.dt-panel { display: none; }
+.dt-panel.vis { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+.dp-header { margin-bottom: 20px; }
+.dp-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 7px; opacity: .7; }
+.dp-title { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.dp-desc { font-size: 12px; color: var(--ink-2); line-height: 1.65; }
+.dp-banner {
+  font-size: 11px; font-weight: 600; padding: 8px 12px;
+  border-radius: 6px; margin-bottom: 20px; letter-spacing: .03em; border-left: 3px solid;
+}
+.dp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 700px) { .dp-grid { grid-template-columns: 1fr; } }
+
+.dp-mod {
+  border: 1px solid var(--nav-border); border-radius: 10px;
+  padding: 13px 14px; cursor: pointer; transition: all .15s;
+  background: var(--card-bg);
+}
+.dp-mod:hover { border-color: var(--accent); }
+.dp-mod-letter { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; margin-bottom: 5px; opacity: .45; }
+.dp-mod-name { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.dp-mod-desc { font-size: 11px; line-height: 1.5; opacity: .65; }
+.dp-mod-expand { font-size: 11px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--nav-border); line-height: 1.6; opacity: .8; display: none; color: var(--ink-2); }
+.dp-mod.open .dp-mod-expand { display: block; }
+
+/* layer tint for mod cards */
+.l0 .dp-mod { --c: #9090a8; }
+.l1 .dp-mod { --c: #c89040; }
+.l2 .dp-mod { --c: #40b870; }
+.l3 .dp-mod { --c: #4090e0; }
+.l4 .dp-mod { --c: #a088f8; }
+.dp-mod-letter { color: var(--c); }
+.dp-mod-name { color: var(--c); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="ndot"></span>
+    Hanel PT
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goPage('ov',this)">Tổng quan</button>
+    <button class="nav-tab" onclick="goPage('dt',this)">Chi tiết</button>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">
+    <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <span id="themeLabel">Light</span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════
+     PAGE 1: STAIRCASE OVERVIEW
+     ═══════════════════════════════ -->
+<div class="page visible" id="page-ov">
+<div class="ov-scene" id="ovScene">
+  <div class="ov-grid"></div>
+
+  <div class="ov-top" style="position:relative;z-index:3">
+    <div class="ov-title-block">
+      <div class="ov-kicker">Technology Solution Map · Base.vn × Hanel PT</div>
+      <h1 class="ov-hero">HANEL PT</h1>
+      <p class="ov-subtitle">5 Tầng Công nghệ <span class="em">Quản trị Doanh thu B2B</span></p>
+    </div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.16em;text-transform:uppercase">
+      v2026 · Số hóa toàn diện
+    </div>
+  </div>
+
+  <div class="stairs-area" id="stairsArea">
+
+    <!-- SVG comet trail layer -->
+    <div class="stairs-svg-layer" id="svgWrap">
+      <svg id="trailSvg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;overflow:visible">
+        <defs>
+          <linearGradient id="trailBlue" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="1200" y2="0">
+            <stop offset="0%"   stop-color="rgba(61,130,247,0)"/>
+            <stop offset="30%"  stop-color="rgba(61,130,247,0.3)"/>
+            <stop offset="80%"  stop-color="rgba(100,180,255,0.9)"/>
+            <stop offset="100%" stop-color="rgba(200,240,255,1)"/>
+          </linearGradient>
+          <linearGradient id="trailCyan" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="1200" y2="0">
+            <stop offset="0%"   stop-color="rgba(0,212,255,0)"/>
+            <stop offset="40%"  stop-color="rgba(0,212,255,0.5)"/>
+            <stop offset="95%"  stop-color="rgba(160,240,255,1)"/>
+            <stop offset="100%" stop-color="#ffffff"/>
+          </linearGradient>
+          <filter id="haloLg"  x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+          <filter id="haloMd"  x="-50%"  y="-50%"  width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="haloSm"  x="-50%"  y="-50%"  width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+          <filter id="cometGl" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="14"/></filter>
+          <!-- Path fits the 1200×500 viewBox: start bottom-left → curve up to top-right -->
+          <path id="climbPath" d="M 20 488 C 300 500, 700 380, 900 200 S 1140 30, 1180 8" fill="none"/>
+          <g id="spark">
+            <circle r="1.5" fill="#80eaff"/>
+            <circle r="3" fill="rgba(0,212,255,0.6)" filter="url(#haloSm)"/>
+          </g>
+        </defs>
+        <!-- faint guide -->
+        <path d="M 20 488 C 300 500, 700 380, 900 200 S 1140 30, 1180 8"
+              stroke="rgba(61,130,247,0.07)" stroke-width="1.5" stroke-dasharray="3 10" fill="none"/>
+        <path id="trailBlueHalo" d="M 20 488 C 300 500, 700 380, 900 200 S 1140 30, 1180 8"
+              stroke="url(#trailBlue)" stroke-width="20" stroke-linecap="round" filter="url(#haloLg)" fill="none" opacity="0.8"/>
+        <path id="trailCyanGlow" d="M 20 488 C 300 500, 700 380, 900 200 S 1140 30, 1180 8"
+              stroke="url(#trailCyan)" stroke-width="8"  stroke-linecap="round" filter="url(#haloMd)"  fill="none" opacity="0.95"/>
+        <path id="trailBlueEdge" d="M 20 488 C 300 500, 700 380, 900 200 S 1140 30, 1180 8"
+              stroke="url(#trailBlue)" stroke-width="3"  stroke-linecap="round" filter="url(#haloSm)"  fill="none"/>
+        <path id="trailCore"     d="M 20 488 C 300 500, 700 380, 900 200 S 1140 30, 1180 8"
+              stroke="url(#trailCyan)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- Arrow placed by JS so it always aligns with the actual trail endpoint -->
+        <g id="climbArrow" opacity="0">
+          <polygon id="arrowGlow1" points="0,0 -70,-20 -46,0 -70,20" fill="rgba(0,160,255,0.4)" filter="url(#haloLg)"/>
+          <polygon id="arrowGlow2" points="0,0 -70,-20 -46,0 -70,20" fill="rgba(140,220,255,0.55)" filter="url(#haloMd)"/>
+          <polygon id="arrowBody"  points="0,0 -70,-20 -46,0 -70,20" fill="#f0f8ff" opacity="0.95"/>
+          <circle cx="0" cy="0" r="6" fill="#ffffff" filter="url(#cometGl)"/>
+          <circle cx="0" cy="0" r="2" fill="#ffffff"/>
+        </g>
+        <g id="comet" opacity="0">
+          <circle r="26" fill="rgba(0,150,255,0.32)" filter="url(#cometGl)"/>
+          <circle r="14" fill="rgba(0,212,255,0.65)" filter="url(#cometGl)"/>
+          <circle r="6"  fill="#ffffff" filter="url(#haloMd)"/>
+          <circle r="2"  fill="#ffffff"/>
+        </g>
+        <g id="sparkles"></g>
+      </svg>
+    </div>
+
+    <!-- STAIRS GRID -->
+    <div class="stairs-grid" id="stairsGrid">
+
+      <!-- T0 -->
+      <article class="step s0" onclick="goDetail(0)">
+        <div class="riser">
+          <div class="en">Foundation</div>
+          <p class="vi-name">Nền móng Dữ liệu</p>
+          <p class="tagline">Định nghĩa chủ thể dữ liệu</p>
+          <p class="desc">Xây dựng các data objects cốt lõi trước khi vận hành CRM và AI.</p>
+          <div class="mods-mini">
+            <span class="mod-pill">Lead Service</span>
+            <span class="mod-pill">Account</span>
+            <span class="mod-pill">Contact</span>
+            <!-- <span class="mod-pill">B2B Matrix</span> -->
+          </div>
+        </div>
+      </article>
+
+      <!-- T1 -->
+      <article class="step s1" onclick="goDetail(1)">
+        <div class="riser">
+          <div class="en">Operations</div>
+          <p class="vi-name">Vận hành Kinh doanh</p>
+          <p class="tagline">BaseCRM điều phối toàn bộ</p>
+          <p class="desc">Pipeline, SLA, Forecast và Automation — đội sales vận hành khoa học và chính xác.</p>
+          <div class="mods-mini">
+            <span class="mod-pill">Dual Pipeline</span>
+            <span class="mod-pill">Lead Router</span>
+            <span class="mod-pill">Forecast</span>
+            <span class="mod-pill">SLA</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- T2 -->
+      <article class="step s2" onclick="goDetail(2)">
+        <div class="riser">
+          <div class="en">Digitize</div>
+          <p class="vi-name">Số hóa Sales Activities</p>
+          <p class="tagline">Điểm chạm ghi nhận tự nhiên</p>
+          <p class="desc">Sales không cần nhập liệu — Zalo, cuộc gọi, email, họp đều được ghi nhận tự động.</p>
+          <div class="mods-mini">
+            <span class="mod-pill">Zalo Sync</span>
+            <span class="mod-pill">Omicall AI</span>
+            <span class="mod-pill">Email Playbook</span>
+            <span class="mod-pill">MyAthena</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- T3 -->
+      <article class="step s3" onclick="goDetail(3)">
+        <!-- <div class="flag">Strategic Layer</div> -->
+        <div class="riser">
+          <div class="en">Data Platform</div>
+          <p class="vi-name">Kho Dữ liệu CDP</p>
+          <p class="tagline">Single source of truth cho AI</p>
+          <p class="desc">Toàn bộ lịch sử khách hàng tập trung, cấu trúc hóa thành SQL để AI truy vấn chính xác.</p>
+          <div class="mods-mini">
+            <span class="mod-pill">SQL Schema</span>
+            <span class="mod-pill">Customer 360</span>
+            <span class="mod-pill">DWH</span>
+            <span class="mod-pill">Raw Data</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- T4 -->
+      <article class="step s4" onclick="goDetail(4)">
+        <div class="top-star">
+          <span class="goal-label">GOAL</span>
+          <div class="star-3d-wrap">
+            <div class="star-glow-ring"></div>
+            <svg class="star-3d" viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stop-color="#fff5cc"/>
+                  <stop offset="30%"  stop-color="#f5c842"/>
+                  <stop offset="70%"  stop-color="#d4940a"/>
+                  <stop offset="100%" stop-color="#8b5e00"/>
+                </linearGradient>
+              </defs>
+              <polygon points="16,2 19.1,11.3 29,11.3 21.4,17.1 24.5,26.4 16,20.6 7.5,26.4 10.6,17.1 3,11.3 12.9,11.3"
+                fill="url(#gStar)" stroke="#c8830a" stroke-width="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="riser">
+          <div class="flag">Goal · AI Layer</div>
+          <div class="en">Intelligence</div>
+          <p class="vi-name">AI Trợ lý Quản trị</p>
+          <p class="tagline">AI nhìn thấy toàn bộ lịch sử</p>
+          <p class="desc">Claude kết nối vào CDP — lãnh đạo truy vấn dữ liệu, phân tích đội ngũ, dự báo thông minh.</p>
+          <div class="mods-mini">
+            <span class="mod-pill">Claude API</span>
+            <span class="mod-pill">SOP Analytics</span>
+            <span class="mod-pill">Exec Dashboard</span>
+            <span class="mod-pill">AI Revenue</span>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /stairs-grid -->
+  </div><!-- /stairs-area -->
+
+
+  <div class="ov-footer">
+    <div class="legend-row">
+      <span><span class="dot-s"></span>Nền tảng</span>
+      <span><span class="dot-s"></span>Vận hành</span>
+      <span><span class="dot-s"></span>Số hóa</span>
+      <span style="color:var(--accent-2)"><span class="dot-s warm"></span>CDP dữ liệu</span>
+      <span style="color:var(--cyan)"><span class="dot-s hottest"></span>AI trợ lý ✦</span>
+    </div>
+    <div style="font-family:var(--mono);font-size:10px">Base.vn × Hanel PT · 2026</div>
+  </div>
+
+</div><!-- /ov-scene -->
+</div><!-- /page-ov -->
+
+<!-- ═══════════════════════════════
+     PAGE 2: DETAIL
+     ═══════════════════════════════ -->
+<div class="page" id="page-dt">
+<div class="dt-wrap">
+
+  <div class="dt-left">
+
+    <!-- T4 top -->
+    <div class="dt-layer l4" id="dtl4" onclick="pickLayer(4)">
+      <div class="dt-layer-inner">
+        <div class="dt-lnum"></div>
+        <div class="dt-linfo">
+          <div class="dt-ltag" style="color:#a088f8">AI · Tầng 4</div>
+          <div class="dt-lname">AI Trợ lý Quản trị</div>
+          <div class="dt-lsub">Claude · SOP · Dashboard</div>
+        </div>
+        <div class="dt-arr">›</div>
+      </div>
+    </div>
+    <div class="dt-conn">
+      <div class="dt-conn-vline" style="background:linear-gradient(to top,#3828a0,#5848d0)"></div>
+      <div class="dt-conn-dot" style="background:#6858d8;--dur:1.5s;--dl:0s"></div>
+      <div class="dt-conn-dot" style="background:#5040c0;--dur:1.5s;--dl:.5s"></div>
+      <div class="dt-conn-label">dữ liệu → AI</div>
+    </div>
+
+    <!-- T3 -->
+    <div class="dt-layer l3" id="dtl3" onclick="pickLayer(3)">
+      <div class="dt-layer-inner">
+        <div class="dt-lnum"></div>
+        <div class="dt-linfo">
+          <div class="dt-ltag" style="color:#4090e0">CDP · Tầng 3</div>
+          <div class="dt-lname">Kho Dữ liệu Tập trung</div>
+          <div class="dt-lsub">DWH · SQL · Customer 360</div>
+        </div>
+        <div class="dt-arr">›</div>
+      </div>
+    </div>
+    <div class="dt-conn">
+      <div class="dt-conn-vline" style="background:linear-gradient(to top,#1a5070,#2080b0)"></div>
+      <div class="dt-conn-dot" style="background:#3090c0;--dur:1.6s;--dl:.2s"></div>
+      <div class="dt-conn-dot" style="background:#2070a0;--dur:1.6s;--dl:.8s"></div>
+      <div class="dt-conn-label">điểm chạm → kho</div>
+    </div>
+
+    <!-- T2 -->
+    <div class="dt-layer l2" id="dtl2" onclick="pickLayer(2)">
+      <div class="dt-layer-inner">
+        <div class="dt-lnum"></div>
+        <div class="dt-linfo">
+          <div class="dt-ltag" style="color:#40b870">Sales · Tầng 2</div>
+          <div class="dt-lname">Số hóa Sales Activities</div>
+          <div class="dt-lsub">Zalo · Call · Email · Họp</div>
+        </div>
+        <div class="dt-arr">›</div>
+      </div>
+    </div>
+    <div class="dt-conn">
+      <div class="dt-conn-vline" style="background:linear-gradient(to top,#206040,#30a060)"></div>
+      <div class="dt-conn-dot" style="background:#38b060;--dur:1.8s;--dl:.4s"></div>
+      <div class="dt-conn-dot" style="background:#289050;--dur:1.8s;--dl:1s"></div>
+      <div class="dt-conn-label">vận hành → số hóa</div>
+    </div>
+
+    <!-- T1 -->
+    <div class="dt-layer l1" id="dtl1" onclick="pickLayer(1)">
+      <div class="dt-layer-inner">
+        <div class="dt-lnum"></div>
+        <div class="dt-linfo">
+          <div class="dt-ltag" style="color:#c89040">Ops · Tầng 1</div>
+          <div class="dt-lname">Vận hành Kinh doanh</div>
+          <div class="dt-lsub">BaseCRM · Pipeline · SLA</div>
+        </div>
+        <div class="dt-arr">›</div>
+      </div>
+    </div>
+    <div class="dt-conn">
+      <div class="dt-conn-vline" style="background:linear-gradient(to top,#2a2010,#506030)"></div>
+      <div class="dt-conn-dot" style="background:#586040;--dur:2s;--dl:.6s"></div>
+      <div class="dt-conn-dot" style="background:#485030;--dur:2s;--dl:1.2s"></div>
+      <div class="dt-conn-label">nền móng → vận hành</div>
+    </div>
+
+    <!-- T0 -->
+    <div class="dt-layer l0" id="dtl0" onclick="pickLayer(0)">
+      <div class="dt-layer-inner">
+        <div class="dt-lnum"></div>
+        <div class="dt-linfo">
+          <div class="dt-ltag" style="color:#9090a8">Data · Tầng 0</div>
+          <div class="dt-lname">Nền móng Dữ liệu</div>
+          <div class="dt-lsub">Lead · Account · Contact</div>
+        </div>
+        <div class="dt-arr">›</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="dt-right">
+    <div class="dt-empty">
+      <div class="dt-empty-icon">◈</div>
+      <div class="dt-empty-txt">chọn tầng để xem chi tiết</div>
+    </div>
+
+    <!-- ── Panel T0 ── -->
+    <div class="dt-panel l0" id="dp0">
+      <div class="dp-header">
+        <div class="dp-kicker" style="color:#9090a8">Tầng 0 · Data Object Foundation</div>
+        <div class="dp-title">Nền móng Dữ liệu</div>
+        <div class="dp-desc">Định nghĩa đúng chủ thể dữ liệu trước khi vận hành CRM và AI. Tất cả chủ thể phải có cấu trúc nhất quán, trường dữ liệu đồng nhất và phân quyền chặt chẽ theo nhân viên và vai trò.</div>
+      </div>
+      <div class="dp-banner" style="background:rgba(80,80,120,.1);border-color:#3a3a5a;color:#7070a0">Định nghĩa đúng chủ thể dữ liệu trước khi vận hành CRM và AI</div>
+      <div class="dp-grid">
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">A.</div><div class="dp-mod-name">Lead Service</div><div class="dp-mod-desc">Quản trị tiềm năng & cơ hội bán hàng</div><div class="dp-mod-expand">Phân loại lead, giao owner, theo dõi trạng thái từng lead. Phân quyền theo nhân viên kinh doanh và vai trò.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">B.</div><div class="dp-mod-name">Pipeline / Deal Service</div><div class="dp-mod-desc">Thương vụ theo giai đoạn, giá trị, xác suất</div><div class="dp-mod-expand">Quản lý từng thương vụ từ tiếp cận đến chốt hợp đồng. Theo dõi giá trị, xác suất và deadline dự kiến.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">C.</div><div class="dp-mod-name">Account Service</div><div class="dp-mod-desc">Công ty khách hàng — mô hình B2B matrix</div><div class="dp-mod-expand">1 công ty có nhiều liên hệ (contact points) và nhiều thương vụ (deals) — đặc thù B2B phân phối máy móc.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">D.</div><div class="dp-mod-name">Contact Service</div><div class="dp-mod-desc">Liên hệ cụ thể, vai trò quyết định mua</div><div class="dp-mod-expand">Quản lý từng người liên hệ tại mỗi công ty — vai trò, mức độ ảnh hưởng trong quyết định mua hàng.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">E.</div><div class="dp-mod-name">Field Schema & Permission</div><div class="dp-mod-desc">Trường dữ liệu nhất quán, phân quyền</div><div class="dp-mod-expand">Hệ thống trường dữ liệu đồng nhất cho từng chủ thể. Phân quyền chặt chẽ theo nhân viên và vai trò quản lý.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">F.</div><div class="dp-mod-name">B2B Matrix Object Model</div><div class="dp-mod-desc">Quan hệ Công ty → Liên hệ → Deal</div><div class="dp-mod-expand">Quan hệ: Công ty → Liên hệ → Deal → Hợp đồng → Hoạt động. Nền tảng cho toàn bộ kiến trúc phía trên.</div></div>
+      </div>
+    </div>
+
+    <!-- ── Panel T1 ── -->
+    <div class="dt-panel l1" id="dp1">
+      <div class="dp-header">
+        <div class="dp-kicker" style="color:#c89040">Tầng 1 · Revenue Operation Blueprint</div>
+        <div class="dp-title">Vận hành Kinh doanh · BaseCRM</div>
+        <div class="dp-desc">BaseCRM là trung tâm điều phối quy trình, SLA, pipeline và forecast. Đội kinh doanh vận hành khoa học — lead không rơi, thương vụ được dự báo, báo cáo tự động.</div>
+      </div>
+      <div class="dp-banner" style="background:rgba(120,80,10,.12);border-color:#5a3818;color:#a07030">BaseCRM là trung tâm điều phối quy trình, SLA, pipeline và forecast</div>
+      <div class="dp-grid">
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">A.</div><div class="dp-mod-name">Dual Pipeline</div><div class="dp-mod-desc">Prospecting + Closing tách biệt</div><div class="dp-mod-expand">Prospecting: nuôi dưỡng tạo cơ hội. Closing: chốt hợp đồng. Chu kỳ bán hàng 3 tháng đến vài năm với nhiều vòng lặp nurturing.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">B.</div><div class="dp-mod-name">Lead Router & SLA</div><div class="dp-mod-desc">Tự động phân phối, thu hồi 30–240 phút</div><div class="dp-mod-expand">Tự động phân phối lead đến sale phù hợp. Thu hồi và tái phân phối nếu không xử lý trong SLA 30–240 phút.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">C.</div><div class="dp-mod-name">Forecast Service</div><div class="dp-mod-desc">Dự báo thương vụ dài hạn</div><div class="dp-mod-expand">Dự báo thương vụ theo xác suất và giai đoạn — phù hợp đặc thù chu kỳ bán hàng dài của thiết bị chế biến nông sản.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">D.</div><div class="dp-mod-name">Automation Flow</div><div class="dp-mod-desc">Nhắc việc, chuyển trạng thái, phân luồng</div><div class="dp-mod-expand">Nhắc việc tự động, chuyển trạng thái thương vụ, cảnh báo SLA vi phạm, phân luồng kịch bản xử lý tự động.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">E.</div><div class="dp-mod-name">Custom Views</div><div class="dp-mod-desc">Bộ lọc tùy chỉnh theo sale, giai đoạn</div><div class="dp-mod-expand">Góc nhìn tùy biến theo nhân viên kinh doanh, giai đoạn pipeline, nguồn lead, account và thời gian.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">F.</div><div class="dp-mod-name">Standard Reports</div><div class="dp-mod-desc">Báo cáo mẫu cho quản lý bán hàng</div><div class="dp-mod-expand">Bộ báo cáo chuẩn: pipeline, win rate, forecast, activity — sẵn sàng dùng ngay cho quản lý cấp trung và cấp cao.</div></div>
+      </div>
+    </div>
+
+    <!-- ── Panel T2 ── -->
+    <div class="dt-panel l2" id="dp2">
+      <div class="dp-header">
+        <div class="dp-kicker" style="color:#40b870">Tầng 2 · Sales Activities Digitization</div>
+        <div class="dp-title">Số hóa Hoạt động Bán hàng</div>
+        <div class="dp-desc">Sales không cần nhập liệu nhiều — dữ liệu được số hóa tự nhiên từ các điểm chạm. Mọi tương tác với khách hàng đều được ghi nhận và đưa lên CDP.</div>
+      </div>
+      <div class="dp-banner" style="background:rgba(20,80,40,.12);border-color:#1a4828;color:#2a8040">Sales không cần nhập liệu — dữ liệu số hóa tự nhiên từ các điểm chạm</div>
+      <div class="dp-grid">
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">A.</div><div class="dp-mod-name">Base Prospector / Zalo Sync</div><div class="dp-mod-desc">Zalo OA, cá nhân, WhatsApp, FB, Web chat</div><div class="dp-mod-expand">Đồng bộ 2 chiều: Zalo OA, Zalo cá nhân, WhatsApp, Facebook, Web chat. AI tự trả lời và học quy trình doanh nghiệp. Dữ liệu lưu vĩnh viễn dù xóa trên Zalo.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">B.</div><div class="dp-mod-name">Base CRM Call</div><div class="dp-mod-desc">Ghi nhận cuộc gọi qua sim cá nhân</div><div class="dp-mod-expand">Ghi nhận cuộc gọi của nhân viên kinh doanh qua sim cá nhân — tự log vào đúng contact và deal trong CRM.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">C.</div><div class="dp-mod-name">Omicall Smart Telephony</div><div class="dp-mod-desc">Ghi âm · Speech-to-text · AI tóm tắt</div><div class="dp-mod-expand">Tổng đài VoIP tích hợp AI: ghi âm, chuyển giọng nói thành văn bản, tóm tắt cuộc gọi. Giữ số di động cũ khi tích hợp.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">D.</div><div class="dp-mod-name">Base CRM Email / Playbook</div><div class="dp-mod-desc">Chuỗi nuôi dưỡng 7-21-28-49 ngày</div><div class="dp-mod-expand">Đồng bộ email, chuỗi nuôi dưỡng tự động 7-21-28-49 ngày, tracking mở mail và click link. Template theo kịch bản.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">E.</div><div class="dp-mod-name">MyAthena – Họp AI</div><div class="dp-mod-desc">Họp trực tuyến · AI tóm tắt · action items</div><div class="dp-mod-expand">Ứng dụng họp trực tuyến, ghi âm cuộc họp. AI tổng hợp nội dung, phân tích tình huống và tạo action items tự động.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">F.</div><div class="dp-mod-name">Proposal Tracking</div><div class="dp-mod-desc">Link báo giá thông minh</div><div class="dp-mod-expand">Tạo link báo giá theo dõi thời gian xem, số lần mở và hành vi xem báo giá của khách hàng — insight bán hàng thực tế.</div></div>
+      </div>
+    </div>
+
+    <!-- ── Panel T3 ── -->
+    <div class="dt-panel l3" id="dp3">
+      <div class="dp-header">
+        <div class="dp-kicker" style="color:#4090e0">Tầng 3 · Customer Data Platform</div>
+        <div class="dp-title">Kho Dữ liệu Tập trung · CDP</div>
+        <div class="dp-desc">CDP là nền tảng dữ liệu cốt lõi cho AI. Toàn bộ lịch sử khách hàng tập trung tại một nơi — không rời rạc, không nằm trên Zalo cá nhân. Khách hàng sở hữu CDP và có quyền download toàn bộ bất kỳ lúc nào.</div>
+      </div>
+      <div class="dp-banner" style="background:rgba(10,50,100,.15);border-color:#0e2860;color:#2060a0">CDP = nền tảng dữ liệu cốt lõi cho AI</div>
+      <div class="dp-grid">
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">A.</div><div class="dp-mod-name">API / Webhook / ETL Pipeline</div><div class="dp-mod-desc">Đường ống dữ liệu BaseCRM → CDP</div><div class="dp-mod-expand">Đường ống dữ liệu kết nối trực tiếp BaseCRM và các nguồn với CDP — chạy realtime và batch theo lịch định kỳ.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">B.</div><div class="dp-mod-name">Data Warehouse</div><div class="dp-mod-desc">Gom BaseCRM, chat, call, email, meeting</div><div class="dp-mod-expand">Gom toàn bộ dữ liệu từ BaseCRM, chat, call, email, meeting và proposal vào một kho duy nhất tập trung.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">C.</div><div class="dp-mod-name">Structured SQL Schema</div><div class="dp-mod-desc">Cấu trúc bảng/cột để AI truy vấn</div><div class="dp-mod-expand">Cấu trúc hóa dữ liệu thành bảng và cột SQL rõ ràng — AI có thể truy vấn chính xác và nhanh chóng không lỗi.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">D.</div><div class="dp-mod-name">Raw Data Repository</div><div class="dp-mod-desc">Text, voice, file, transcript</div><div class="dp-mod-expand">Lưu trữ text, voice file, transcript và attachment. Kể cả tin nhắn Zalo đã bị xóa — dữ liệu không bao giờ mất.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">E.</div><div class="dp-mod-name">Customer 360</div><div class="dp-mod-desc">Lịch sử đầy đủ Account / Contact / Deal</div><div class="dp-mod-expand">Toàn bộ timeline tương tác với từng khách hàng theo Account, Contact và Deal — cái nhìn 360 độ hoàn chỉnh.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">F.</div><div class="dp-mod-name">Single Source of Truth</div><div class="dp-mod-desc">Một nguồn — khách hàng sở hữu</div><div class="dp-mod-expand">Một nguồn dữ liệu thống nhất duy nhất cho quản trị và AI. Khách hàng có quyền download toàn bộ bất kỳ lúc nào.</div></div>
+      </div>
+    </div>
+
+    <!-- ── Panel T4 ── -->
+    <div class="dt-panel l4" id="dp4">
+      <div class="dp-header">
+        <div class="dp-kicker" style="color:#a088f8">Tầng 4 · AI General Assistant & Intelligence Layer</div>
+        <div class="dp-title">AI Trợ lý Quản trị Doanh thu</div>
+        <div class="dp-desc">AI nhìn thấy toàn bộ lịch sử ở tầng 0, 1 và 2 thông qua CDP. Kết nối API với Claude để lãnh đạo truy vấn dữ liệu, phân tích đội ngũ sale và dự báo doanh thu thông minh.</div>
+      </div>
+      <div class="dp-banner" style="background:rgba(60,30,140,.15);border-color:#3020a0;color:#6050c0">AI nhìn thấy toàn bộ lịch sử ở tầng 0, 1 và 2 thông qua CDP</div>
+      <div class="dp-grid">
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">A.</div><div class="dp-mod-name">Claude Max / Gemini API</div><div class="dp-mod-desc">Truy vấn CDP về pipeline, sales, xu hướng</div><div class="dp-mod-expand">Kết nối API với CDP để hỏi đáp về pipeline, hiệu suất sales, khách hàng và xu hướng. Cung cấp Skill.md và Workflow.md để Claude hoạt động chính xác.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">B.</div><div class="dp-mod-name">AI Revenue Assistant</div><div class="dp-mod-desc">Hỏi đáp điều hành, cảnh báo rủi ro</div><div class="dp-mod-expand">Hỏi đáp điều hành, cảnh báo rủi ro rời pipeline, gợi ý hành động tiếp theo cho sale dựa trên dữ liệu thực từ CDP.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">C.</div><div class="dp-mod-name">SOP Compliance Analytics</div><div class="dp-mod-desc">Đánh giá tuân thủ quy trình bán hàng</div><div class="dp-mod-expand">Đọc chat, call, email, meeting để đánh giá mức độ tuân thủ quy trình bán hàng (SOP) của từng nhân viên.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">D.</div><div class="dp-mod-name">Attitude & Conversation Analytics</div><div class="dp-mod-desc">Thái độ tư vấn và rủi ro khách hàng</div><div class="dp-mod-expand">Phân tích thái độ tư vấn và rủi ro trải nghiệm khách hàng từ nội dung hội thoại — cảnh báo sớm vấn đề tiềm ẩn.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">E.</div><div class="dp-mod-name">Executive AI Dashboard</div><div class="dp-mod-desc">Forecast · win/loss · account health</div><div class="dp-mod-expand">Insight tổng hợp cho lãnh đạo: forecast doanh thu, phân tích win/loss, account health và tổng quan pipeline real-time.</div></div>
+        <div class="dp-mod" onclick="toggleMod(this)"><div class="dp-mod-letter">F.</div><div class="dp-mod-name">Skill / Workflow.md</div><div class="dp-mod-desc">Bộ thư mục hỗ trợ Claude chính xác</div><div class="dp-mod-expand">Bộ thư mục chứa workflow.md, skill.md, api docs — hỗ trợ Claude làm việc hiệu quả và chính xác với nguồn dữ liệu CDP của Hanel PT.</div></div>
+      </div>
+    </div>
+
+  </div><!-- /dt-right -->
+</div><!-- /dt-wrap -->
+</div><!-- /page-dt -->
+
+<script>
+/* ── PAGE NAV ── */
+function goPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('visible');
+  if (btn) btn.classList.add('active');
+  else document.querySelectorAll('.nav-tab')[id === 'ov' ? 0 : 1].classList.add('active');
+}
+
+/* ── THEME TOGGLE ── */
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.classList.toggle('light', !isDark);
+  document.getElementById('themeLabel').textContent = isDark ? 'Light' : 'Dark';
+  const icon = document.getElementById('themeIcon');
+  if (isDark) {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+}
+
+/* ── GO TO DETAIL from overview ── */
+function goDetail(layer) {
+  goPage('dt', null);
+  setTimeout(() => pickLayer(layer), 60);
+}
+
+/* ── PICK LAYER ── */
+function pickLayer(i) {
+  document.querySelectorAll('.dt-layer').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll('.dt-panel').forEach(p => p.classList.remove('vis'));
+  document.querySelector('.dt-empty').style.display = 'none';
+  document.getElementById('dtl' + i).classList.add('active');
+  document.getElementById('dp' + i).classList.add('vis');
+}
+
+/* ── TOGGLE MODULE ── */
+function toggleMod(el) {
+  const was = el.classList.contains('open');
+  el.closest('.dp-grid').querySelectorAll('.dp-mod').forEach(m => m.classList.remove('open'));
+  if (!was) el.classList.add('open');
+}
+
+/* ── STAIRCASE ANIMATION ── */
+const EASE_OUT    = 'cubic-bezier(0.16,1,0.3,1)';
+const EASE_SMOOTH = 'cubic-bezier(0.2,0.7,0.2,1)';
+const DELAYS = [100, 420, 760, 1120, 1500];
+
+function playStairs() {
+  const risers = document.querySelectorAll('.riser');
+  risers.forEach((r, i) => {
+    r.style.transformOrigin = 'bottom center';
+    r.animate(
+      [{transform:'scaleY(0.02)',opacity:0},{transform:'scaleY(0.02)',opacity:0.3,offset:0.01},{transform:'scaleY(1)',opacity:1}],
+      {duration:750, delay:DELAYS[i], fill:'forwards', easing:EASE_OUT}
+    );
+    [...r.children].forEach((c, ci) => {
+      c.animate(
+        [{transform:'translateY(12px)',opacity:0},{transform:'translateY(0)',opacity:1}],
+        {duration:550, delay:DELAYS[i]+400+ci*50, fill:'forwards', easing:EASE_SMOOTH}
+      );
+    });
+  });
+
+  /* Comet trail */
+  const climbPath = document.querySelector('#climbPath');
+  const trails    = ['#trailBlueHalo','#trailCyanGlow','#trailBlueEdge','#trailCore'].map(s=>document.querySelector(s));
+  const comet     = document.querySelector('#comet');
+  const arrowHead = document.querySelector('#climbArrow');
+  const sparkles  = document.querySelector('#sparkles');
+
+  if (!climbPath || !comet || !arrowHead) return;
+  const L = climbPath.getTotalLength();
+  trails.forEach(t => { if(t){t.style.strokeDasharray=L; t.style.strokeDashoffset=L;} });
+
+  const CDELAY = 400, CDUR = 2200;
+  trails.forEach((t, idx) => {
+    if(!t) return;
+    t.animate([{strokeDashoffset:L},{strokeDashoffset:0}],
+      {duration:CDUR-idx*50, delay:CDELAY+idx*50, fill:'forwards', easing:'cubic-bezier(0.55,0.05,0.45,0.95)'});
+  });
+
+  comet.animate([{opacity:0},{opacity:1,offset:.04},{opacity:1,offset:.92},{opacity:0}],
+    {duration:CDUR+180, delay:CDELAY, fill:'forwards'});
+
+  const startT = performance.now() + CDELAY;
+  let lastSpark = 0;
+  function moveComet(now) {
+    const t  = (now - startT) / CDUR;
+    const cl = Math.max(0, Math.min(1, t));
+    const e  = cl < .5 ? 4*cl*cl*cl : 1-Math.pow(-2*cl+2,3)/2;
+    const pt = climbPath.getPointAtLength(e * L);
+    comet.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+    if (now - lastSpark > 32 && cl > 0 && cl < 1) {
+      lastSpark = now;
+      const bp  = climbPath.getPointAtLength(Math.max(0, e*L - (6+Math.random()*14)));
+      const use = document.createElementNS('http://www.w3.org/2000/svg','use');
+      use.setAttribute('href','#spark');
+      use.setAttribute('transform',`translate(${bp.x+(Math.random()-.5)*12},${bp.y+(Math.random()-.5)*12}) scale(${.5+Math.random()*.8})`);
+      sparkles.appendChild(use);
+      use.animate([{opacity:1},{opacity:0}],{duration:600+Math.random()*400,fill:'forwards',easing:'ease-out'});
+      setTimeout(()=>use.remove(),1200);
+    }
+    if (cl < 1) requestAnimationFrame(moveComet);
+  }
+  requestAnimationFrame(moveComet);
+
+  arrowHead.animate([{opacity:0},{opacity:1}],{duration:380, delay:CDELAY+CDUR-60, fill:'forwards', easing:'ease-out'});
+
+  /* Position arrowhead at actual path end with correct tangent angle */
+  const L2 = climbPath.getTotalLength();
+  const ptEnd  = climbPath.getPointAtLength(L2);
+  const ptNear = climbPath.getPointAtLength(L2 - 8);
+  const angleRad = Math.atan2(ptEnd.y - ptNear.y, ptEnd.x - ptNear.x) * 180 / Math.PI;
+  arrowHead.setAttribute('transform', `translate(${ptEnd.x},${ptEnd.y}) rotate(${angleRad})`);
+  setTimeout(() => { arrowHead.style.opacity = '1'; }, CDELAY + CDUR - 60);
+
+  /* Star spin */
+  const starEl = document.querySelector('.star-3d');
+  if (starEl) {
+    let spinStart = null;
+    const PERIOD = 3200;
+    function spinLoop(now) {
+      if (!spinStart) spinStart = now;
+      const angle  = ((now - spinStart) % PERIOD) / PERIOD * 360;
+      const scaleX = Math.max(.08, Math.abs(Math.cos(angle * Math.PI / 180)));
+      starEl.style.transform = `scaleX(${scaleX})`;
+      requestAnimationFrame(spinLoop);
+    }
+    setTimeout(() => requestAnimationFrame(spinLoop), 2200);
+  }
+}
+
+/* hover on dt-layer */
+document.querySelectorAll('.dt-layer').forEach((el, i) => {
+  el.addEventListener('mouseenter', () => {
+    const active = document.querySelector('.dt-layer.active');
+    if (!active || !active.classList.contains('l'+i)) {
+      document.querySelectorAll('.dt-panel').forEach(p => p.classList.remove('vis'));
+      document.querySelector('.dt-empty').style.display = 'none';
+      document.getElementById('dp'+i).classList.add('vis');
+    }
+  });
+  el.addEventListener('mouseleave', () => {
+    const active = document.querySelector('.dt-layer.active');
+    if (!active) {
+      document.querySelectorAll('.dt-panel').forEach(p => p.classList.remove('vis'));
+      document.querySelector('.dt-empty').style.display = 'flex';
+    } else {
+      document.querySelectorAll('.dt-panel').forEach(p => p.classList.remove('vis'));
+      const li = active.id.replace('dtl','');
+      document.getElementById('dp'+li).classList.add('vis');
+    }
+  });
+});
+
+/* Run on load */
+setTimeout(playStairs, 200);
+</script>
+</body>
+</html>
